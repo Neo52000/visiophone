@@ -1,0 +1,13 @@
+[Unit]
+Description=Intercom V7.2 Kiosk UI
+After=graphical.target
+
+[Service]
+User=pi
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi/.Xauthority
+ExecStart=/usr/bin/chromium-browser --kiosk http://127.0.0.1:8080 --noerrdialogs --disable-infobars
+Restart=always
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,41 @@
+{
+  "network": {
+    "preferred_connection": "poe",
+    "wifi_enabled": false,
+    "fallback_wifi_ssid": "",
+    "fallback_wifi_password": "",
+    "country": "FR"
+  },
+  "doorbell": {
+    "name": "Tuya-Outdoor-Unit",
+    "brand": "tuya-compatible",
+    "mode": "ip",
+    "connection": "poe",
+    "ip": "192.168.1.50",
+    "port": 80,
+    "username": "",
+    "password": "",
+    "rtsp_url": "",
+    "onvif_url": "",
+    "http_event_url": "",
+    "unlock_url": "",
+    "local_video": false,
+    "local_events": false,
+    "cloud_fallback": false
+  },
+  "ui": {
+    "language": "fr",
+    "theme": "dark",
+    "ringtone": "classic.wav",
+    "ring_volume": 70,
+    "voice_volume": 75,
+    "brightness": 80
+  },
+  "features": {
+    "mobile_notifications": false,
+    "event_history": true,
+    "snapshot_on_ring": false,
+    "web_rtc_enabled": false,
+    "night_mode": true
+  }
+}

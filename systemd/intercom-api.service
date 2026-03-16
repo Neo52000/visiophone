@@ -1,0 +1,12 @@
+[Unit]
+Description=Intercom V7.2 API
+After=network.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/intercom-sip-v7.2-tuya-github
+ExecStart=/usr/bin/python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

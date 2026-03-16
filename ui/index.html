@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Intercom V7.2</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Intercom V7.2 — Tuya</h1>
+      <div id="status">Initialisation...</div>
+    </header>
+
+    <nav class="tabs">
+      <button onclick="showTab('dashboard')">Accueil</button>
+      <button onclick="showTab('doorbell')">Sonnette</button>
+      <button onclick="showTab('network')">Réseau</button>
+      <button onclick="showTab('prefs')">Préférences</button>
+      <button onclick="showTab('plan')">Mise en œuvre</button>
+    </nav>
+
+    <section id="dashboard" class="tab">
+      <div class="card">
+        <h2>Vue d'ensemble</h2>
+        <div class="video" id="videoBox">Flux vidéo local à configurer</div>
+        <div class="actions">
+          <button class="primary" id="unlockBtn">Ouvrir</button>
+          <button id="ringBtn">Simuler sonnerie</button>
+          <button id="resetBtn">Réinitialiser</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>État</h2>
+        <div>Dernière sonnerie : <span id="lastRing">-</span></div>
+        <div>Dernière ouverture : <span id="lastUnlock">-</span></div>
+        <div>Dernier événement : <span id="lastEvent">-</span></div>
+      </div>
+    </section>
+
+    <section id="doorbell" class="tab hidden">
+      <div class="card">
+        <h2>Configuration sonnette</h2>
+        <label>Nom <input id="doorbellName"/></label>
+        <label>IP <input id="doorbellIp"/></label>
+        <label>Port <input id="doorbellPort" type="number"/></label>
+        <label>Connexion
+          <select id="doorbellConnection">
+            <option value="poe">PoE / RJ45</option>
+            <option value="wifi">WiFi</option>
+          </select>
+        </label>
+        <label>RTSP URL <input id="rtspUrl"/></label>
+        <label>ONVIF URL <input id="onvifUrl"/></label>
+        <label>URL ouverture <input id="unlockUrl"/></label>
+        <label><input type="checkbox" id="localVideo"/> Vidéo locale disponible</label>
+        <label><input type="checkbox" id="localEvents"/> Événements locaux disponibles</label>
+        <label><input type="checkbox" id="cloudFallback"/> Activer cloud fallback</label>
+      </div>
+      <div class="card">
+        <h2>Diagnostic</h2>
+        <button id="diagBtn">Lancer diagnostic</button>
+        <pre id="diagOutput"></pre>
+      </div>
+    </section>
+
+    <section id="network" class="tab hidden">
+      <div class="card">
+        <h2>Réseau Raspberry</h2>
+        <label>Connexion prioritaire
+          <select id="preferredConnection">
+            <option value="poe">PoE / Ethernet</option>
+            <option value="wifi">WiFi</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="wifiEnabled"/> WiFi secours activé</label>
+        <label>SSID <input id="wifiSsid"/></label>
+        <label>Mot de passe <input id="wifiPassword" type="password"/></label>
+        <label>Pays
+          <select id="wifiCountry">
+            <option value="FR">France</option>
+            <option value="BE">Belgique</option>
+            <option value="CH">Suisse</option>
+            <option value="CA">Canada</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section id="prefs" class="tab hidden">
+      <div class="card">
+        <h2>Préférences</h2>
+        <label>Langue
+          <select id="language">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+        <label>Sonnerie
+          <select id="ringtone">
+            <option value="classic.wav">Classic</option>
+            <option value="doorbell.wav">Doorbell</option>
+            <option value="modern.wav">Modern</option>
+          </select>
+        </label>
+        <label>Volume sonnerie <input type="range" min="0" max="100" id="ringVolume"/></label>
+        <label>Volume voix <input type="range" min="0" max="100" id="voiceVolume"/></label>
+        <label>Luminosité <input type="range" min="0" max="100" id="brightness"/></label>
+      </div>
+      <div class="card">
+        <h2>Fonctions</h2>
+        <label><input type="checkbox" id="mobileNotifications"/> Notifications mobiles</label>
+        <label><input type="checkbox" id="eventHistory"/> Historique événements</label>
+        <label><input type="checkbox" id="snapshotOnRing"/> Snapshot sur sonnerie</label>
+        <label><input type="checkbox" id="nightMode"/> Mode nuit</label>
+      </div>
+    </section>
+
+    <section id="plan" class="tab hidden">
+      <div class="card">
+        <h2>Plan de mise en œuvre</h2>
+        <ol id="planList"></ol>
+        <div class="actions">
+          <button id="saveBtn" class="primary">Enregistrer</button>
+          <button id="reloadBtn">Recharger</button>
+          <button id="eventsBtn">Voir événements</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Journal</h2>
+        <pre id="eventsOutput"></pre>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

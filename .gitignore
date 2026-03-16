@@ -1,0 +1,13 @@
+.env
+config/site.env
+config/settings.json
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.venv/
+release/
+node_modules/
+dist/
+build/
+*.zip

@@ -1,0 +1,12 @@
+[Unit]
+Description=Intercom V7.2 Watchdog
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/home/pi/intercom-sip-v7.2-tuya-github
+ExecStart=/usr/bin/python3 hardware/watchdog.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
